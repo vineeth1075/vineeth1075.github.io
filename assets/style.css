@@ -156,3 +156,4 @@ dialog.zoom .pan{overflow:auto}dialog.zoom img{width:100%;height:auto}
 .photos{max-width:760px}.plots.photos .model a{aspect-ratio:3/4;padding:0;overflow:hidden}.plots.photos .model img{width:100%;height:100%;object-fit:cover}
 dialog.zoom img{max-height:78dvh;object-fit:contain}
 @media (max-width:700px){dialog.zoom img{max-height:none}}
+.chips a.inline{display:inline;padding:0;margin:0}

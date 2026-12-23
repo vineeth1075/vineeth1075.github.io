@@ -30,7 +30,7 @@ PROJECTS = [
   problem="Maintenance in a 110 kV switchyard is hazardous. Tata Power asked for cleaning of insulator posts, greasing of isolator joints above them, and thermal scanning with wireless monitoring.",
   contribution="Mechanical designer of the team. Led the mechanical design of the wheeled platform and optimised actuator load distribution.",
   method=["Capture Tata Power's three maintenance tasks","Design a wheeled chassis with steering for uneven ground","Mount a SCARA arm with a combined cleaning and greasing end effector","Add a detachable thermal scanning assembly"],
-  tools=["SolidWorks","SCARA kinematics","Mechanical design","Actuator sizing"],
+  tools=["SolidWorks","AutoCAD","SCARA kinematics","Mechanical design","Actuator sizing"],
   outcomes=["Reduced critical maintenance time by over 60%.","Robot dispatched within seven months of the assignment.","Letter of appreciation from Tata Power."]),
  dict(slug="wig-aircraft", title="Wing-in-ground effect aircraft",
   short="Wing-in-ground effect aircraft", where="Bachelor's project, University of Mumbai", when="June 2022 to March 2023",
@@ -52,7 +52,7 @@ PROJECTS = [
   problem="A fuel cell loses performance over time. Planning for reliability needs a forecast of its voltage from noisy measurements.",
   contribution="Developed the degradation models and processed the signals.",
   method=["Process the measured voltage signal","Describe degradation with a model","Estimate its state with Extended Kalman and Particle Filters","Forecast voltage behaviour and long-term reliability"],
-  tools=["MATLAB","Extended Kalman Filter","Particle Filter","Signal processing"],
+  tools=["MATLAB","Simulink","Extended Kalman Filter","Particle Filter","Signal processing"],
   outcomes=["Extended Kalman and Particle Filter forecasts of voltage and remaining useful life from successive prediction origins.","Before the measured end of life, the Particle Filter gave steadier remaining life estimates than the EKF, though mostly on the low side.","Combining both filters in an ensemble removed the EKF's large spikes in remaining life."],
   figures_title="Results", figures_note="The dashed line in the forecast plots is the 3.25 V end of life threshold and the red line is when it was measured. Select a plot to enlarge it.",
   groups=[("Extended Kalman Filter","Early estimates of end of life scatter widely, and a few forecasts turn upwards.",2),
@@ -73,7 +73,7 @@ PROJECTS = [
   problem="Improving a process chain starts with seeing where material goes and what environmental impact it causes.",
   contribution="Carried out the environmental impact assessment and modelled the process chains.",
   method=["Map the three process chains and their inputs and waste flows","Model and visualise material flows in Umberto","Assess environmental impacts in OpenLCA","Interpret results for the process"],
-  tools=["OpenLCA","Umberto","Life Cycle Assessment","Material flow analysis"],
+  tools=["OpenLCA","Umberto","Life Cycle Assessment","Material flow analysis","Circular product design"],
   outcomes=["Umberto models of the three process chains and an environmental impact assessment."],
   figures_title="Process models in Umberto", figures_note="Each model covers 25,000 units. Select a diagram to see it full size.", alt="Umberto process model",
   figures=[("lca-water-jet.jpg",1233,555,"Water jet cutting route","Inputs are aluminium profile, abrasive granules and energy. Waste flows are aluminium, abrasive, energy and paint."),
@@ -95,7 +95,7 @@ PROJECTS = [
   problem="A battery pack has to be held securely and kept within its temperature range.",
   contribution="Designed the mounts and cooling systems, ran the analyses and wrote the technical reports.",
   method=["Model mounts and cooling parts in SolidWorks","Structural analysis in Ansys Workbench","Thermal analysis in the Ansys Thermal module","Report design viability for manufacturing"],
-  tools=["SolidWorks","Ansys Workbench","Ansys Thermal"],
+  tools=["SolidWorks","AutoCAD","Ansys Workbench","Ansys Thermal"],
   outcomes=["Technical reports validating design viability for manufacturing."]),
 ]
 PROJECTS[0]["outcomes"][0] = "Each of the two copying machine groups built a prototype."
@@ -206,9 +206,13 @@ def role(title, org, when, points):
 def home():
     cards = "".join(f'''<li class="card">{visual(p)}<div class="card-body"><h3><a href="projects/{p["slug"]}.html">{e(p["short"])}</a></h3>
 <p>{e(p["summary"])}</p><p class="meta">{e(p["where"])}</p></div></li>''' for p in PROJECTS)
+    def chip(n, s):
+        if isinstance(s, list):
+            links = ", ".join(f'<a class="inline" href="projects/{slug}.html">{e(label)}</a>' for slug, label in s)
+            return f"<li>{e(n)}: {links}</li>"
+        return f'<li><a href="projects/{s}.html" title="See it used in a project">{e(n)}</a></li>' if s else f"<li>{e(n)}</li>"
     def skills(name, items):
-        return f'<div class="skill"><h3>{name}</h3><ul class="chips">' + "".join(
-            f'<li><a href="projects/{s}.html" title="See it used in a project">{e(n)}</a></li>' if s else f"<li>{e(n)}</li>" for n, s in items) + "</ul></div>"
+        return f'<div class="skill"><h3>{name}</h3><ul class="chips">' + "".join(chip(n, s) for n, s in items) + "</ul></div>"
     body = f'''
 <section id="home" class="hero"><div class="wrap">
 <div class="intro">
@@ -249,10 +253,10 @@ def home():
 
 <section id="skills"><div class="wrap split"><h2>Skills</h2><div>
 <p class="note">Underlined skills link to a project where I used them.</p>
-{skills("CAD and simulation",[("SolidWorks","wireless-charging"),("Ansys Workbench","ev-battery-cooling"),("Ansys Maxwell","wireless-charging"),("Ansys Thermal","ev-battery-cooling"),("AutoCAD",None)])}
-{skills("Programming and modelling",[("MATLAB","fuel-cell-prognostics"),("Simulink",None),("Extended Kalman Filters","fuel-cell-prognostics"),("Particle Filters","fuel-cell-prognostics"),("Signal processing","fuel-cell-prognostics")])}
+{skills("CAD and simulation",[("SolidWorks","wireless-charging"),("Ansys Workbench","ev-battery-cooling"),("Ansys Maxwell","wireless-charging"),("Ansys Thermal","ev-battery-cooling"),("AutoCAD",[("ev-battery-cooling","EV battery"),("tata-power-robot","switchyard robot")])])}
+{skills("Programming and modelling",[("MATLAB","fuel-cell-prognostics"),("Simulink","fuel-cell-prognostics"),("Extended Kalman Filters","fuel-cell-prognostics"),("Particle Filters","fuel-cell-prognostics"),("Signal processing","fuel-cell-prognostics")])}
 {skills("Automation and embedded",[("STM32","jacquard"),("Raspberry Pi","jacquard"),("CAN Bus","jacquard"),("MOSFET actuator control","jacquard")])}
-{skills("Sustainability and manufacturing",[("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow"),("Industry 4.0",None),("Circular product design",None)])}
+{skills("Sustainability and manufacturing",[("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow"),("Circular product design","lca-material-flow")])}
 <h3>Certifications</h3>
 <ul class="plain"><li><strong>Certified SolidWorks Professional (CSWP)</strong>, Dec 2021</li><li>CSWP Advanced Weldments, Sep 2022</li><li>Certified SolidWorks Associate (CSWA), Dec 2021</li><li>ANSYS course certificate, Jan 2022</li><li>Tata Power certificate of appreciation, 2023</li><li>Robocon certificate of participation, Jul 2022</li></ul>
 <h3>Languages</h3><p>English (fluent), German (B2), Hindi (native), Marathi (fluent)</p>
