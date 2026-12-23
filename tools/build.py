@@ -40,11 +40,15 @@ PROJECTS = [
   contribution="Designed the vehicle with gyroscopic stabilisation and carried out the aerodynamic analysis of the airfoil.",
   method=["Choose the NACA 4412 airfoil","CFD in Ansys Fluent at 4° and 6° angle of attack","Build with BLDC motor propulsion and a gyroscope sensor","Control by RF transmitter and test for lift"],
   tools=["Ansys Fluent","SolidWorks","BLDC motors","Gyroscope","RF control"],
-  outcomes=["CFD study of the airfoil's behaviour at 4° and 6° in ground effect.","Technical report on the NACA 4412 analysis, March 2023."]),
+  main=("wig-cad.jpg",1600,900,"CAD render of the wing-in-ground effect aircraft with twin propellers and T-tail","CAD model of the aircraft, with two motors on a front spar, short wings and a T-tail."),
+  photos=[("wig-prototype.jpg",960,1280,"Finished prototype of the aircraft on a paved courtyard","The built prototype."),
+          ("wig-prototype-weighing.jpg",1200,1600,"Prototype on a weighing scale with the battery and wiring visible","Weighing the prototype: 2.124 kg on the scale.")],
+  outcomes=["Built a physical prototype from the CAD design, weighing about 2.1 kg.","CFD study of the airfoil's behaviour at 4° and 6° in ground effect.","Technical report on the NACA 4412 analysis, March 2023."]),
  dict(slug="fuel-cell-prognostics", title="Fuel cell degradation modelling and prognostics",
   short="Fuel cell prognostics", where="Academic project", when="",
   summary="MATLAB models that filter voltage signals and forecast how a fuel cell system degrades.",
   overview="Predictive degradation models for fuel cell systems, built in MATLAB.",
+  main=("fuel-cell-principle.jpg",822,563,"Diagram of a proton exchange membrane fuel cell: hydrogen enters at the anode, oxygen at the cathode, electrons flow through a load and water leaves","Operating principle of a proton exchange membrane (PEM) fuel cell. At the anode, hydrogen splits into protons and electrons. Protons cross the electrolyte membrane, while electrons travel through the external circuit and power the load. At the cathode they meet oxygen and form water."),
   problem="A fuel cell loses performance over time. Planning for reliability needs a forecast of its voltage from noisy measurements.",
   contribution="Developed the degradation models and processed the signals.",
   method=["Process the measured voltage signal","Describe degradation with a model","Estimate its state with Extended Kalman and Particle Filters","Forecast voltage behaviour and long-term reliability"],
@@ -117,6 +121,15 @@ def icon(slug):
     }[slug]
     return f'<svg viewBox="0 0 320 180" aria-hidden="true">{s}</svg>'
 
+def main_figure(p, up):
+    f, w, h, alt, cap = p["main"]
+    return f'<figure class="model main-figure"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>'
+
+def photo_grid(p, up):
+    if "photos" not in p: return ""
+    out = "".join(f'<figure class="model"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy"></a><figcaption>{e(cap)}</figcaption></figure>' for f, w, h, alt, cap in p["photos"])
+    return f'<div class="models"><h2>Prototype</h2><p class="note">Select a photo to enlarge it.</p><div class="plots photos">{out}</div></div>'
+
 def figures(p, up):
     if "figures" not in p: return ""
     def fig(f, w, h, t, c):
@@ -132,6 +145,9 @@ def figures(p, up):
     return f'<div class="models"><h2>{p["figures_title"]}</h2><p class="note">{p["figures_note"]}</p>{out}</div>'
 
 def visual(p, up=""):
+    if "main" in p:
+        f, w, h, alt, _ = p["main"]
+        return f'<div class="visual diagram"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy"></div>'
     if "figures" in p:
         f, w, h, t, _ = p["figures"][p.get("cover", -1)]
         return f'<div class="visual diagram"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{p["alt"]}: {e(t)}" loading="lazy"></div>'
@@ -275,13 +291,14 @@ def detail(i, p):
     body = f'''<article class="project"><div class="wrap">
 <p><a href="../index.html#projects">Back to all projects</a></p>
 <h1>{e(p["title"])}</h1><p class="meta">{e(meta)}</p>
-{"" if "figures" in p else visual(p, "../")}
+{main_figure(p, "../") if "main" in p else "" if "figures" in p else visual(p, "../")}
 <div class="split"><h2>Overview</h2><p>{e(p["overview"])}</p></div>
 <div class="split"><h2>Problem</h2><p>{e(p["problem"])}</p></div>
 <div class="split"><h2>My contribution</h2><p>{e(p["contribution"])}</p></div>
 <div class="split"><h2>Method</h2>{flow(p)}</div>
 <div class="split"><h2>Tools</h2><ul class="chips">{"".join(f"<li>{e(t)}</li>" for t in p["tools"])}</ul></div>
 <div class="split"><h2>Outcomes</h2><div><ul>{"".join(f"<li>{e(o)}</li>" for o in p["outcomes"])}</ul>{link}</div></div>
+{photo_grid(p, "../")}
 {figures(p, "../")}
 <div class="gallery">{more}</div>
 <nav class="pager" aria-label="Other projects"><a href="{prev["slug"]}.html">Previous: {e(prev["short"])}</a><a href="{nxt["slug"]}.html">Next: {e(nxt["short"])}</a></nav>
