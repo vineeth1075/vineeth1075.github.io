@@ -49,16 +49,28 @@ PROJECTS = [
   contribution="Developed the degradation models and processed the signals.",
   method=["Process the measured voltage signal","Describe degradation with a model","Estimate its state with Extended Kalman and Particle Filters","Forecast voltage behaviour and long-term reliability"],
   tools=["MATLAB","Extended Kalman Filter","Particle Filter","Signal processing"],
-  outcomes=["Forecasts of voltage behaviour and long-term system reliability."]),
+  outcomes=["Extended Kalman and Particle Filter forecasts of voltage and remaining useful life from successive prediction origins.","Before the measured end of life, the Particle Filter gave steadier remaining life estimates than the EKF, though mostly on the low side.","Combining both filters in an ensemble removed the EKF's large spikes in remaining life."],
+  figures_title="EKF, Particle Filter and ensemble results", figures_note="Select a plot to see it full size.", alt="MATLAB plot", cover=2,
+  figures=[("fuel-ekf-forecasts.jpg",2026,1160,"EKF voltage forecasts","Measured voltage with a forecast from every prediction origin. The dashed line is the 3.25 V end of life threshold and the red line marks when it was measured. Most forecasts follow the downward trend, while a few turn upwards."),
+           ("fuel-ekf-eol.jpg",2009,1163,"EKF end of life and remaining useful life","Predictions at each origin against the measured values. Early estimates scatter, some inside the ±10% band. Origins after the measured end of life serve only as a check, since no useful life remains."),
+           ("fuel-pf-forecasts.jpg",1604,905,"Particle Filter voltage forecasts","The same measurement and 3.25 V threshold. The forecasts from every prediction origin continue downwards."),
+           ("fuel-pf-rul.jpg",1593,452,"Particle Filter remaining useful life","Early estimates swing less than with the EKF, but most fall below the true remaining life before the measured end of life."),
+           ("fuel-ensemble-forecasts.jpg",1596,902,"EKF and PF ensemble forecast","The two filters combined into one forecast from every prediction origin."),
+           ("fuel-ensemble-rul.jpg",1585,492,"Remaining useful life: EKF, PF and ensemble","The ensemble avoids the large spikes of the EKF, which exceed 400 h, and stays closer to the true remaining life at those points."),
+           ("fuel-ekf-current-forecasts.jpg",1596,902,"Ensemble forecast with current","The model that includes current. All forecasts head downwards, and several from later origins fall much faster than the measured voltage.")]),
  dict(slug="lca-material-flow", title="Industrial material flow analysis and life cycle assessment",
   short="Material flow analysis and LCA", where="TU Chemnitz", when="",
-  summary="An IT-supported sustainability evaluation of a manufacturing case study.",
-  overview="An IT-supported sustainability evaluation for a manufacturing case study.",
+  summary="Comparing water jet cutting, 3D printing and CNC milling as ways to make 25,000 aluminium parts.",
+  overview="An IT-supported sustainability evaluation of three production routes for an aluminium product, the Nischel, at 25,000 units: water jet cutting, 3D printing and CNC milling, each followed by painting, quality check and packaging.",
   problem="Improving a process chain starts with seeing where material goes and what environmental impact it causes.",
   contribution="Carried out the environmental impact assessment and modelled the process chains.",
-  method=["Map the process chain of the case study","Model and visualise material flows in Umberto","Assess environmental impacts in OpenLCA","Interpret results for the process"],
+  method=["Map the three process chains and their inputs and waste flows","Model and visualise material flows in Umberto","Assess environmental impacts in OpenLCA","Interpret results for the process"],
   tools=["OpenLCA","Umberto","Life Cycle Assessment","Material flow analysis"],
-  outcomes=["A visual model of the process chain and an environmental impact assessment."]),
+  outcomes=["Umberto models of the three process chains and an environmental impact assessment."],
+  figures_title="Process models in Umberto", figures_note="Each model covers 25,000 units. Select a diagram to see it full size.", alt="Umberto process model",
+  figures=[("lca-water-jet.jpg",1233,555,"Water jet cutting route","Inputs are aluminium profile, abrasive granules and energy. Waste flows are aluminium, abrasive, energy and paint."),
+           ("lca-3d-printing.jpg",1364,604,"3D printing route","Inputs are aluminium powder, argon and energy. Waste flows are energy, argon and paint."),
+           ("lca-cnc-milling.jpg",1336,560,"CNC milling route","Inputs are aluminium profile and energy. Waste flows are aluminium profile, electricity and paint.")]),
  dict(slug="wireless-charging", title="Wireless charging demonstration unit",
   short="Wireless charging demo unit", where="KaviRise Technologies, internship", when="September 2023 to February 2024",
   summary="A demonstration setup with an adjustable lift that shows wireless charging at different pad positions.",
@@ -101,7 +113,16 @@ def icon(slug):
     }[slug]
     return f'<svg viewBox="0 0 320 180" aria-hidden="true">{s}</svg>'
 
+def figures(p, up):
+    if "figures" not in p: return ""
+    out = "".join(f'''<figure class="model"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{p["alt"]}: {e(t)}" loading="lazy"></a>
+<figcaption><strong>{e(t)}</strong>. {e(c)}</figcaption></figure>''' for f, w, h, t, c in p["figures"])
+    return f'<div class="models"><h2>{p["figures_title"]}</h2><p class="note">{p["figures_note"]}</p>{out}</div>'
+
 def visual(p, up=""):
+    if "figures" in p:
+        f, w, h, t, _ = p["figures"][p.get("cover", -1)]
+        return f'<div class="visual diagram"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{p["alt"]}: {e(t)}" loading="lazy"></div>'
     ph = photos(p["slug"])
     if ph:
         return f'<div class="visual photo"><img src="{up}assets/img/projects/{ph[0]}" alt="{e(p["short"])}" loading="lazy"></div>'
@@ -242,11 +263,12 @@ def detail(i, p):
     body = f'''<article class="project"><div class="wrap">
 <p><a href="../index.html#projects">Back to all projects</a></p>
 <h1>{e(p["title"])}</h1><p class="meta">{e(meta)}</p>
-{visual(p, "../")}
+{"" if "figures" in p else visual(p, "../")}
 <div class="split"><h2>Overview</h2><p>{e(p["overview"])}</p></div>
 <div class="split"><h2>Problem</h2><p>{e(p["problem"])}</p></div>
 <div class="split"><h2>My contribution</h2><p>{e(p["contribution"])}</p></div>
 <div class="split"><h2>Method</h2>{flow(p)}</div>
+{figures(p, "../")}
 <div class="split"><h2>Tools</h2><ul class="chips">{"".join(f"<li>{e(t)}</li>" for t in p["tools"])}</ul></div>
 <div class="split"><h2>Outcomes</h2><div><ul>{"".join(f"<li>{e(o)}</li>" for o in p["outcomes"])}</ul>{link}</div></div>
 <div class="gallery">{more}</div>

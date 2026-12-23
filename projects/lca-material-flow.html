@@ -10,10 +10,10 @@
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 document.documentElement.dataset.theme=t})()</script>
 <title>Material flow analysis and LCA | Vineeth Puthran</title>
-<meta name="description" content="An IT-supported sustainability evaluation of a manufacturing case study.">
+<meta name="description" content="Comparing water jet cutting, 3D printing and CNC milling as ways to make 25,000 aluminium parts.">
 <link rel="canonical" href="https://vineeth1075.github.io/projects/lca-material-flow.html">
 <meta property="og:title" content="Material flow analysis and LCA | Vineeth Puthran">
-<meta property="og:description" content="An IT-supported sustainability evaluation of a manufacturing case study.">
+<meta property="og:description" content="Comparing water jet cutting, 3D printing and CNC milling as ways to make 25,000 aluminium parts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vineeth1075.github.io/projects/lca-material-flow.html">
 <meta property="og:image" content="https://vineeth1075.github.io/assets/img/portrait.jpg">
@@ -32,13 +32,17 @@ document.documentElement.dataset.theme=t})()</script>
 <article class="project"><div class="wrap">
 <p><a href="../index.html#projects">Back to all projects</a></p>
 <h1>Industrial material flow analysis and life cycle assessment</h1><p class="meta">TU Chemnitz</p>
-<div class="visual"><svg viewBox="0 0 320 180" aria-hidden="true"><rect x="35" y="70" width="60" height="40"/><rect x="130" y="70" width="60" height="40"/><rect x="225" y="70" width="60" height="40"/><path d="M95 90h35m-8-6 8 6-8 6M190 90h35m-8-6 8 6-8 6"/><path class="d" d="M255 110v35H65v-35m-6 8 6-8 6 8"/></svg></div>
-<div class="split"><h2>Overview</h2><p>An IT-supported sustainability evaluation for a manufacturing case study.</p></div>
+
+<div class="split"><h2>Overview</h2><p>An IT-supported sustainability evaluation of three production routes for an aluminium product, the Nischel, at 25,000 units: water jet cutting, 3D printing and CNC milling, each followed by painting, quality check and packaging.</p></div>
 <div class="split"><h2>Problem</h2><p>Improving a process chain starts with seeing where material goes and what environmental impact it causes.</p></div>
 <div class="split"><h2>My contribution</h2><p>Carried out the environmental impact assessment and modelled the process chains.</p></div>
-<div class="split"><h2>Method</h2><ol class="flow"><li>Map the process chain of the case study</li><li>Model and visualise material flows in Umberto</li><li>Assess environmental impacts in OpenLCA</li><li>Interpret results for the process</li></ol></div>
+<div class="split"><h2>Method</h2><ol class="flow"><li>Map the three process chains and their inputs and waste flows</li><li>Model and visualise material flows in Umberto</li><li>Assess environmental impacts in OpenLCA</li><li>Interpret results for the process</li></ol></div>
+<div class="models"><h2>Process models in Umberto</h2><p class="note">Each model covers 25,000 units. Select a diagram to see it full size.</p><figure class="model"><a href="../assets/img/projects/lca-water-jet.jpg" target="_blank"><img src="../assets/img/projects/lca-water-jet.jpg" width="1233" height="555" alt="Umberto process model: Water jet cutting route" loading="lazy"></a>
+<figcaption><strong>Water jet cutting route</strong>. Inputs are aluminium profile, abrasive granules and energy. Waste flows are aluminium, abrasive, energy and paint.</figcaption></figure><figure class="model"><a href="../assets/img/projects/lca-3d-printing.jpg" target="_blank"><img src="../assets/img/projects/lca-3d-printing.jpg" width="1364" height="604" alt="Umberto process model: 3D printing route" loading="lazy"></a>
+<figcaption><strong>3D printing route</strong>. Inputs are aluminium powder, argon and energy. Waste flows are energy, argon and paint.</figcaption></figure><figure class="model"><a href="../assets/img/projects/lca-cnc-milling.jpg" target="_blank"><img src="../assets/img/projects/lca-cnc-milling.jpg" width="1336" height="560" alt="Umberto process model: CNC milling route" loading="lazy"></a>
+<figcaption><strong>CNC milling route</strong>. Inputs are aluminium profile and energy. Waste flows are aluminium profile, electricity and paint.</figcaption></figure></div>
 <div class="split"><h2>Tools</h2><ul class="chips"><li>OpenLCA</li><li>Umberto</li><li>Life Cycle Assessment</li><li>Material flow analysis</li></ul></div>
-<div class="split"><h2>Outcomes</h2><div><ul><li>A visual model of the process chain and an environmental impact assessment.</li></ul></div></div>
+<div class="split"><h2>Outcomes</h2><div><ul><li>Umberto models of the three process chains and an environmental impact assessment.</li></ul></div></div>
 <div class="gallery"></div>
 <nav class="pager" aria-label="Other projects"><a href="fuel-cell-prognostics.html">Previous: Fuel cell prognostics</a><a href="wireless-charging.html">Next: Wireless charging demo unit</a></nav>
 </div></article>
