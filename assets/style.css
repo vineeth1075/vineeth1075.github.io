@@ -137,3 +137,16 @@ footer a{margin-right:1rem}
 .models{border-top:1px solid var(--line);padding:1.75rem 0}.models h2{font-size:1.4rem}
 .model{margin-top:1.5rem}.model a{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.5rem}
 .model img{width:100%;height:auto}.model figcaption{margin-top:.5rem}
+/* grouped result plots: small thumbnails, two per row */
+.group{padding:0;margin-top:2.25rem}.group>p{color:var(--muted);max-width:46rem}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:.9rem}
+.plots .model{margin:0;font-size:.95rem}
+.plots .model a{aspect-ratio:16/10}.plots .model img{height:100%;object-fit:contain}
+.model a{cursor:zoom-in}
+@media (max-width:700px){.plots{grid-template-columns:minmax(0,1fr)}}
+/* enlarged view */
+dialog.zoom{margin:auto;width:min(1500px,96vw);max-height:92dvh;padding:.75rem;border:0;border-radius:10px;background:#fff;color:#121a26}
+dialog.zoom::backdrop{background:rgba(5,8,14,.82)}
+dialog.zoom button{display:block;margin:0 0 .5rem auto;min-height:44px;padding:0 1.1rem;font:600 1rem Barlow,sans-serif;background:#121a26;color:#fff;border:0;border-radius:6px;cursor:pointer;position:sticky;left:100%}
+dialog.zoom .pan{overflow:auto}dialog.zoom img{width:100%;height:auto}
+@media (max-width:700px){dialog.zoom img{width:900px;max-width:none}}

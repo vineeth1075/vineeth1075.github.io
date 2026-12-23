@@ -32,3 +32,20 @@ toggle.addEventListener('click', () => {
   apply(next);
 });
 system.addEventListener('change', () => { if (!saved()) apply(system.matches ? 'dark' : 'light'); });
+
+// Enlarge a plot or diagram on the same page
+const plots = document.querySelectorAll('.model a');
+if (plots.length && window.HTMLDialogElement) {
+  const box = document.createElement('dialog');
+  box.className = 'zoom';
+  box.innerHTML = '<form method="dialog"><button>Close</button></form><div class="pan"><img alt=""></div>';
+  document.body.append(box);
+  const big = box.querySelector('img');
+  plots.forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    big.src = link.href;
+    big.alt = link.querySelector('img').alt;
+    box.showModal();
+  }));
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+}

@@ -50,14 +50,18 @@ PROJECTS = [
   method=["Process the measured voltage signal","Describe degradation with a model","Estimate its state with Extended Kalman and Particle Filters","Forecast voltage behaviour and long-term reliability"],
   tools=["MATLAB","Extended Kalman Filter","Particle Filter","Signal processing"],
   outcomes=["Extended Kalman and Particle Filter forecasts of voltage and remaining useful life from successive prediction origins.","Before the measured end of life, the Particle Filter gave steadier remaining life estimates than the EKF, though mostly on the low side.","Combining both filters in an ensemble removed the EKF's large spikes in remaining life."],
-  figures_title="EKF, Particle Filter and ensemble results", figures_note="Select a plot to see it full size.", alt="MATLAB plot", cover=2,
-  figures=[("fuel-ekf-forecasts.jpg",2026,1160,"EKF voltage forecasts","Measured voltage with a forecast from every prediction origin. The dashed line is the 3.25 V end of life threshold and the red line marks when it was measured. Most forecasts follow the downward trend, while a few turn upwards."),
-           ("fuel-ekf-eol.jpg",2009,1163,"EKF end of life and remaining useful life","Predictions at each origin against the measured values. Early estimates scatter, some inside the ±10% band. Origins after the measured end of life serve only as a check, since no useful life remains."),
-           ("fuel-pf-forecasts.jpg",1604,905,"Particle Filter voltage forecasts","The same measurement and 3.25 V threshold. The forecasts from every prediction origin continue downwards."),
-           ("fuel-pf-rul.jpg",1593,452,"Particle Filter remaining useful life","Early estimates swing less than with the EKF, but most fall below the true remaining life before the measured end of life."),
-           ("fuel-ensemble-forecasts.jpg",1596,902,"EKF and PF ensemble forecast","The two filters combined into one forecast from every prediction origin."),
-           ("fuel-ensemble-rul.jpg",1585,492,"Remaining useful life: EKF, PF and ensemble","The ensemble avoids the large spikes of the EKF, which exceed 400 h, and stays closer to the true remaining life at those points."),
-           ("fuel-ekf-current-forecasts.jpg",1596,902,"Ensemble forecast with current","The model that includes current. All forecasts head downwards, and several from later origins fall much faster than the measured voltage.")]),
+  figures_title="Results", figures_note="The dashed line in the forecast plots is the 3.25 V end of life threshold and the red line is when it was measured. Select a plot to enlarge it.",
+  groups=[("Extended Kalman Filter","Early estimates of end of life scatter widely, and a few forecasts turn upwards.",2),
+          ("Particle Filter","All forecasts head downwards. Remaining life estimates are steadier than with the EKF, mostly on the low side.",2),
+          ("EKF and PF ensemble","Combining the filters removes the EKF's large spikes in remaining life, which exceed 400 h.",2),
+          ("Ensemble with current","With current included, several forecasts from late origins fall much faster than the measured voltage.",1)], alt="MATLAB plot", cover=2,
+  figures=[("fuel-ekf-forecasts.jpg",2026,1160,"Voltage forecasts",""),
+           ("fuel-ekf-eol.jpg",2009,1163,"End of life and remaining life",""),
+           ("fuel-pf-forecasts.jpg",1604,905,"Voltage forecasts",""),
+           ("fuel-pf-rul.jpg",1593,452,"Remaining useful life",""),
+           ("fuel-ensemble-forecasts.jpg",1596,902,"Voltage forecasts",""),
+           ("fuel-ensemble-rul.jpg",1585,492,"Remaining life: all three compared",""),
+           ("fuel-ekf-current-forecasts.jpg",1596,902,"Voltage forecasts with current","")]),
  dict(slug="lca-material-flow", title="Industrial material flow analysis and life cycle assessment",
   short="Material flow analysis and LCA", where="TU Chemnitz", when="",
   summary="Comparing water jet cutting, 3D printing and CNC milling as ways to make 25,000 aluminium parts.",
@@ -115,8 +119,16 @@ def icon(slug):
 
 def figures(p, up):
     if "figures" not in p: return ""
-    out = "".join(f'''<figure class="model"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{p["alt"]}: {e(t)}" loading="lazy"></a>
-<figcaption><strong>{e(t)}</strong>. {e(c)}</figcaption></figure>''' for f, w, h, t, c in p["figures"])
+    def fig(f, w, h, t, c):
+        cap = f"<strong>{e(t)}</strong>" + (f". {e(c)}" if c else "")
+        return f'<figure class="model"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{p["alt"]}: {e(t)}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>'
+    if "groups" in p:
+        out, i = "", 0
+        for title, text, n in p["groups"]:
+            out += f'<section class="group"><h3>{e(title)}</h3><p>{e(text)}</p><div class="plots">' + "".join(fig(*x) for x in p["figures"][i:i+n]) + "</div></section>"
+            i += n
+    else:
+        out = "".join(fig(*x) for x in p["figures"])
     return f'<div class="models"><h2>{p["figures_title"]}</h2><p class="note">{p["figures_note"]}</p>{out}</div>'
 
 def visual(p, up=""):
@@ -268,9 +280,9 @@ def detail(i, p):
 <div class="split"><h2>Problem</h2><p>{e(p["problem"])}</p></div>
 <div class="split"><h2>My contribution</h2><p>{e(p["contribution"])}</p></div>
 <div class="split"><h2>Method</h2>{flow(p)}</div>
-{figures(p, "../")}
 <div class="split"><h2>Tools</h2><ul class="chips">{"".join(f"<li>{e(t)}</li>" for t in p["tools"])}</ul></div>
 <div class="split"><h2>Outcomes</h2><div><ul>{"".join(f"<li>{e(o)}</li>" for o in p["outcomes"])}</ul>{link}</div></div>
+{figures(p, "../")}
 <div class="gallery">{more}</div>
 <nav class="pager" aria-label="Other projects"><a href="{prev["slug"]}.html">Previous: {e(prev["short"])}</a><a href="{nxt["slug"]}.html">Next: {e(nxt["short"])}</a></nav>
 </div></article>'''
