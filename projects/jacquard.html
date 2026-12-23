@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8fa">
+<script>/* set the theme before the page paints */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})()</script>
+<title>Jacquard punch card system | Vineeth Puthran</title>
+<meta name="description" content="A digital control prototype that lets a mechanical copying machine reproduce punch cards from data.">
+<link rel="canonical" href="https://vineeth1075.github.io/projects/jacquard.html">
+<meta property="og:title" content="Jacquard punch card system | Vineeth Puthran">
+<meta property="og:description" content="A digital control prototype that lets a mechanical copying machine reproduce punch cards from data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vineeth1075.github.io/projects/jacquard.html">
+<meta property="og:image" content="https://vineeth1075.github.io/assets/img/portrait.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Vineeth Puthran</a>
+<button class="theme" type="button" aria-label="Switch to dark theme" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg></button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../index.html#home">Home</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#publications">Publications</a></li><li><a href="../index.html#interests">Interests</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
+<main id="main">
+<article class="project"><div class="wrap">
+<p><a href="../index.html#projects">Back to all projects</a></p>
+<h1>Digitally controlled Jacquard punch card reproduction</h1><p class="meta">TU Chemnitz, M.Sc. team project, Final presentation April 2026</p>
+<div class="visual"><svg viewBox="0 0 320 180" aria-hidden="true"><rect x="40" y="35" width="240" height="110" rx="4"/><circle class="f" cx="62" cy="58" r="6"/><circle class="" cx="62" cy="80" r="6"/><circle class="f" cx="62" cy="102" r="6"/><circle class="" cx="62" cy="124" r="6"/><circle class="" cx="84" cy="58" r="6"/><circle class="f" cx="84" cy="80" r="6"/><circle class="" cx="84" cy="102" r="6"/><circle class="f" cx="84" cy="124" r="6"/><circle class="" cx="106" cy="58" r="6"/><circle class="" cx="106" cy="80" r="6"/><circle class="f" cx="106" cy="102" r="6"/><circle class="" cx="106" cy="124" r="6"/><circle class="f" cx="128" cy="58" r="6"/><circle class="" cx="128" cy="80" r="6"/><circle class="" cx="128" cy="102" r="6"/><circle class="f" cx="128" cy="124" r="6"/><circle class="" cx="150" cy="58" r="6"/><circle class="f" cx="150" cy="80" r="6"/><circle class="" cx="150" cy="102" r="6"/><circle class="" cx="150" cy="124" r="6"/><circle class="f" cx="172" cy="58" r="6"/><circle class="" cx="172" cy="80" r="6"/><circle class="f" cx="172" cy="102" r="6"/><circle class="" cx="172" cy="124" r="6"/><circle class="" cx="194" cy="58" r="6"/><circle class="f" cx="194" cy="80" r="6"/><circle class="" cx="194" cy="102" r="6"/><circle class="f" cx="194" cy="124" r="6"/><circle class="" cx="216" cy="58" r="6"/><circle class="" cx="216" cy="80" r="6"/><circle class="f" cx="216" cy="102" r="6"/><circle class="" cx="216" cy="124" r="6"/><circle class="f" cx="238" cy="58" r="6"/><circle class="" cx="238" cy="80" r="6"/><circle class="" cx="238" cy="102" r="6"/><circle class="f" cx="238" cy="124" r="6"/><circle class="" cx="260" cy="58" r="6"/><circle class="f" cx="260" cy="80" r="6"/><circle class="" cx="260" cy="102" r="6"/><circle class="" cx="260" cy="124" r="6"/></svg></div>
+<div class="split"><h2>Overview</h2><p>An Applied Engineering Project at the Professorship of Forming Technology, TU Chemnitz, to add digital control to a mechanical punch card copying machine.</p></div>
+<div class="split"><h2>Problem</h2><p>The copying machine is purely mechanical. The task was to reproduce punch cards from digital data, which means linking mechanical motion to digital signal processing.</p></div>
+<div class="split"><h2>My contribution</h2><p>Member of the project team. Worked on the digital control prototype: a distributed CAN network with a Raspberry Pi as master, and STM32 and MOSFET driven solenoid arrays for actuation.</p></div>
+<div class="split"><h2>Method</h2><ol class="flow"><li>Take the punch pattern as digital data</li><li>Raspberry Pi master distributes commands over CAN</li><li>STM32 nodes switch MOSFET driver stages</li><li>Solenoid arrays actuate the mechanism</li></ol></div>
+<div class="split"><h2>Tools</h2><ul class="chips"><li>Raspberry Pi</li><li>STM32</li><li>CAN Bus</li><li>MOSFET drivers</li><li>Solenoid actuators</li></ul></div>
+<div class="split"><h2>Outcomes</h2><div><ul><li>Each of the two copying machine groups built a prototype.</li><li>Presented at TU Chemnitz on 8 April 2026, supervised by university staff and industry partners ATG Automations-Technik Gröditz and STW Sächsische Textilwerke.</li></ul><p><a href="https://www.tu-chemnitz.de/mb/UT/news.php" target="_blank" rel="noopener">TU Chemnitz news report</a></p></div></div>
+<div class="gallery"></div>
+<nav class="pager" aria-label="Other projects"><a href="ev-battery-cooling.html">Previous: EV battery mounts and cooling</a><a href="tata-power-robot.html">Next: Tata Power switchyard robot</a></nav>
+</div></article>
+</main>
+<footer><div class="wrap"><p>© 2026 Vineeth Gangadhar Puthran, Chemnitz</p>
+<p><a href="mailto:vineethputhran1@gmail.com">Email</a> <a href="https://www.linkedin.com/in/vineeth-puthran/" target="_blank" rel="noopener">LinkedIn</a> <a href="../assets/Vineeth_Puthran_CV.pdf" download>Download CV</a></p></div></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
