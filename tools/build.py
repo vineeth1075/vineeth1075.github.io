@@ -87,6 +87,10 @@ PROJECTS = [
   contribution="Designed and prototyped the setup, including the height-adjustable lifting mechanism.",
   method=["Model the setup in SolidWorks","Design a lift with a 0 to 60 cm range","Optimise pad alignment in Ansys Maxwell","Check the lift structure in Ansys Workbench"],
   tools=["SolidWorks","Ansys Maxwell","Ansys Workbench"],
+  main=("charging-rig.jpg",1600,1200,"Wireless charging rig with a transmitter coil on the table and the receiver on a height-adjustable crossbar","Charging pad alignment rig: the receiver sits above the transmitter coil on a crossbar that slides on two guide rods."),
+  photos=[("charging-frame.jpg",1420,1200,"Aluminium profile frame with two lead screws linked by a chain drive","Lifting frame: two lead screws linked by a chain drive, with a crank handle on top."),
+          ("charging-scissor-lift.jpg",1600,1200,"Small scissor lift with a lead screw, black printed base and top, and clear acrylic links","Scissor lift with a lead screw drive and clear acrylic links.")],
+  photos_wide=True,
   outcomes=["0 to 60 cm height adjustment.","Used in more than five successful client presentations."]),
  dict(slug="ev-battery-cooling", title="EV battery mounts and cooling system design",
   short="EV battery mounts and cooling", where="Astro Motors, internship", when="June to August 2023",
@@ -96,7 +100,15 @@ PROJECTS = [
   contribution="Designed the mounts and cooling systems, ran the analyses and wrote the technical reports.",
   method=["Model mounts and cooling parts in SolidWorks","Structural analysis in Ansys Workbench","Thermal analysis in the Ansys Thermal module","Report design viability for manufacturing"],
   tools=["SolidWorks","AutoCAD","Ansys Workbench","Ansys Thermal"],
-  outcomes=["Technical reports validating design viability for manufacturing."]),
+  alt="EV battery mounts and dashboard",
+  main=("ev-mount-deformation.png",788,501,"Ansys total deformation plot of three battery mount brackets, maximum 0.55 mm","Total deformation of the three mount brackets in Ansys for the 80 kg battery mount case: 0.55 mm maximum."),
+  figures=[("ev-mount-brackets.png",875,559,'Mount brackets','The three brackets that carry the battery, with gussets at the lower corners.'),
+    ("ev-mount-chassis.png",906,612,'Mounts on the chassis','The brackets hanging from the two side rails of the frame.'),
+    ("ev-dash-front.jpg",1380,720,'Front','CAD render of the panel with its openings, switches and stop button.'),
+    ("ev-dash-rear.jpg",1302,896,'Rear','CAD render of the back of the panel with covers and mounting tabs.')],
+  figures_title="CAD and analysis", figures_note="Select an image to enlarge it.",
+  groups=[("Battery mount model","Geometry used for the structural analysis.",2),("Dashboard panel","CAD renders of a vehicle dashboard panel.",2)],
+  outcomes=["Maximum deformation of 0.55 mm in the 80 kg battery mount analysis.","Technical reports validating design viability for manufacturing."]),
 ]
 PROJECTS[0]["outcomes"][0] = "Each of the two copying machine groups built a prototype."
 
@@ -128,7 +140,7 @@ def main_figure(p, up):
 def photo_grid(p, up):
     if "photos" not in p: return ""
     out = "".join(f'<figure class="model"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy"></a><figcaption>{e(cap)}</figcaption></figure>' for f, w, h, alt, cap in p["photos"])
-    return f'<div class="models"><h2>Prototype</h2><p class="note">Select a photo to enlarge it.</p><div class="plots photos">{out}</div></div>'
+    return f'<div class="models"><h2>Prototype</h2><p class="note">Select a photo to enlarge it.</p><div class="plots photos{' wide' if p.get('photos_wide') else ''}">{out}</div></div>'
 
 def figures(p, up):
     if "figures" not in p: return ""

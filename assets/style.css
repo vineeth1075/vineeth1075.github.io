@@ -157,3 +157,4 @@ dialog.zoom .pan{overflow:auto}dialog.zoom img{width:100%;height:auto}
 dialog.zoom img{max-height:78dvh;object-fit:contain}
 @media (max-width:700px){dialog.zoom img{max-height:none}}
 .chips a.inline{display:inline;padding:0;margin:0}
+.plots.photos.wide{max-width:none}.plots.photos.wide .model a{aspect-ratio:4/3}
