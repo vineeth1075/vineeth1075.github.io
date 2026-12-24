@@ -90,17 +90,17 @@ PROJECTS = [
            ("lca-cnc-milling.jpg",1336,560,"CNC milling route","Inputs are aluminium profile and energy. Waste flows are aluminium profile, electricity and paint.")]),
  dict(slug="wireless-charging", title="Wireless charging demonstration unit",
   short="Wireless charging demo unit", where="KaviRise Technologies, internship", when="September 2023 to February 2024",
-  summary="A demonstration setup with an adjustable lift that shows wireless charging at different pad positions.",
-  overview="A demonstration setup for showing wireless charger capability at varying heights and offsets.",
-  problem="Clients needed to see how charging behaves as the gap and alignment between the pads change.",
-  contribution="Designed and prototyped the setup, including the height-adjustable lifting mechanism.",
-  method=["Model the setup in SolidWorks","Design a lift with a 0 to 60 cm range","Optimise pad alignment in Ansys Maxwell","Check the lift structure in Ansys Workbench"],
+  summary="A demo rig that shows how wireless charging works at different heights and positions.",
+  overview="A demo rig to show clients how a wireless charger performs as the pads move apart or off centre.",
+  problem="Clients needed to see the effect of gap and alignment on charging.",
+  contribution="Designed and built the rig, including its adjustable lift.",
+  method=["Design the rig in SolidWorks","Add a lift with a 0 to 60 cm range","Check pad alignment in Ansys Maxwell","Check the lift strength in Ansys Workbench"],
   tools=["SolidWorks","Ansys Maxwell","Ansys Workbench"],
-  main=("charging-rig.jpg",1600,1200,"Wireless charging rig with a transmitter coil on the table and the receiver on a height-adjustable crossbar","Charging pad alignment rig: the receiver sits above the transmitter coil on a crossbar that slides on two guide rods."),
-  photos=[("charging-frame.jpg",1420,1200,"Aluminium profile frame with two lead screws linked by a chain drive","Lifting frame: two lead screws linked by a chain drive, with a crank handle on top."),
-          ("charging-scissor-lift.jpg",1600,1200,"Small scissor lift with a lead screw, black printed base and top, and clear acrylic links","Scissor lift with a lead screw drive and clear acrylic links.")],
+  main=("charging-rig.jpg",1600,1200,"Wireless charging rig with a transmitter coil on the table and the receiver on a height-adjustable crossbar","Alignment rig: the receiver moves up and down above the charging coil."),
+  photos=[("charging-frame.jpg",1420,1200,"Aluminium profile frame with two lead screws linked by a chain drive","Lifting frame driven by two chain-linked screws and a hand crank."),
+          ("charging-scissor-lift.jpg",1600,1200,"Small scissor lift with a lead screw, black printed base and top, and clear acrylic links","Small screw-driven scissor lift.")],
   photos_wide=True,
-  outcomes=["0 to 60 cm height adjustment.","Used in more than five successful client presentations."]),
+  outcomes=["Height adjustable from 0 to 60 cm.","Used in more than five client presentations."]),
  dict(slug="ev-battery-cooling", title="EV battery mounts and cooling system design",
   short="EV battery mounts and cooling", where="Astro Motors, internship", when="June to August 2023",
   summary="Battery mounts and cooling systems for electric vehicles, checked by structural and thermal analysis.",
@@ -271,8 +271,8 @@ def home():
 <h3>University research</h3>
 {role("Student Research Assistant","Chair of Materials and Surface Engineering (WOT), Institute of Materials Science and Engineering, TU Chemnitz","Oct 2026 to present",["Heat treatment and metallographic sample preparation: sectioning, grinding, polishing and chemical etching.","Microstructural analysis using MATLAB and ImageJ."])}
 <h3>Professional experience</h3>
-{role("Mechanical Design Engineer","Shakti Textiles Pvt. Ltd., Mumbai","Mar to Jul 2024",["Designed 2D and 3D assemblies for large-scale leather processing machinery in AutoCAD and SolidWorks, with manufacturing drawings.","Worked with 3+ engineers to resolve design bottlenecks and cut documentation time by 12%."])}
-{role("Mechanical Design Intern","KaviRise Technologies Pvt. Ltd., Mumbai","Sep 2023 to Feb 2024",["Designed a wireless charging demonstrator with a 0 to 60 cm lifting mechanism.","Optimised pad alignment in Ansys Maxwell and validated the lift in Ansys Workbench."])}
+{role("Mechanical Design Engineer","Shakti Textiles Pvt. Ltd., Mumbai","Mar to Jul 2024",["Designed large leather-processing machinery and its manufacturing drawings in AutoCAD and SolidWorks.","Standardised drafting processes, cutting lead time by 12%."])}
+{role("Mechanical Design Intern","KaviRise Technologies Pvt. Ltd., Mumbai","Sep 2023 to Feb 2024",["Built a wireless charging demo with a 0 to 60 cm adjustable lift.","Used Ansys to check pad alignment and the strength of the lift."])}
 {role("Mechanical Design Intern","Astro Motors Pvt. Ltd., Mumbai","Jun to Aug 2023",["Designed EV battery mounts and cooling systems.","Ran structural and thermal analyses and wrote the technical reports."])}
 <h3>Student engineering teams</h3>
 {role("Design Engineer and Co-founder","Abhiyantra","Aug 2022 to Jul 2023",["Led the mechanical design of a semi-automated wheeled robot for Tata Power."])}
