@@ -121,6 +121,10 @@ PROJECTS = [
 ]
 PROJECTS[0]["outcomes"][0] = "Each of the two copying machine groups built a prototype."
 
+# Display order on the home page and in previous/next links
+ORDER = ["fuel-cell-prognostics","lca-material-flow","tata-power-robot","wig-aircraft","wireless-charging","jacquard","ev-battery-cooling"]
+PROJECTS.sort(key=lambda p: ORDER.index(p["slug"]))
+
 def photos(slug):
     d = ROOT/"assets/img/projects"
     return sorted(p.name for p in d.glob("*") if p.stem == slug or p.stem.startswith(slug+"-")) if d.exists() else []
