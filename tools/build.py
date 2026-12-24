@@ -256,7 +256,7 @@ def home():
 <p class="lead">I like practical engineering problems, and I work on them with mechanical design, simulation, automation and research. Based in Chemnitz, Germany.</p>
 <p class="actions"><a class="btn main" href="#projects">View my projects</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="#contact">Contact me</a><a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
 </div>
-<img class="portrait" src="assets/img/portrait.jpg" width="200" height="200" alt="Portrait of Vineeth Puthran">
+<img class="portrait" src="assets/img/portrait.jpg?v=2" width="200" height="200" alt="Portrait of Vineeth Puthran">
 </div>
 <figure class="renders"><img src="assets/img/cad-renders.jpg" width="797" height="197" alt="CAD renders of mechanical assemblies designed by Vineeth"><figcaption>CAD renders of my mechanical assemblies</figcaption></figure>
 </section>
