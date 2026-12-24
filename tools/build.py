@@ -294,7 +294,7 @@ def home():
 {skills("Sustainability and manufacturing",[("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow"),("Circular product design","lca-material-flow")])}
 <h3>Certifications</h3>
 <ul class="plain"><li><strong>Certified SolidWorks Professional (CSWP)</strong>, Dec 2021</li><li>CSWP Advanced Weldments, Sep 2022</li><li>Certified SolidWorks Associate (CSWA), Dec 2021</li><li>ANSYS course certificate, Jan 2022</li><li>Tata Power certificate of appreciation, 2023</li><li>Robocon certificate of participation, Jul 2022</li></ul>
-<h3>Languages</h3><p>English (fluent), German (B2), Hindi (native), Marathi (fluent)</p>
+<h3>Languages</h3><p>English (fluent), German (B1+), Hindi (native), Marathi (fluent)</p>
 </div></div></section>
 
 <section id="publications" class="alt"><div class="wrap split"><h2>Publications and research</h2><div>
