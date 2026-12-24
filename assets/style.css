@@ -158,3 +158,6 @@ dialog.zoom img{max-height:78dvh;object-fit:contain}
 @media (max-width:700px){dialog.zoom img{max-height:none}}
 .chips a.inline{display:inline;padding:0;margin:0}
 .plots.photos.wide{max-width:none}.plots.photos.wide .model a{aspect-ratio:4/3}
+/* project video, loaded on click */
+.video{max-width:760px;aspect-ratio:16/9;margin:.9rem 0 .5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1rem;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.video:has(iframe){padding:0}.video iframe{width:100%;height:100%;border:0}

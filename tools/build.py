@@ -31,7 +31,8 @@ PROJECTS = [
   contribution="Mechanical designer of the team. Led the mechanical design of the wheeled platform and optimised actuator load distribution.",
   method=["Capture Tata Power's three maintenance tasks","Design a wheeled chassis with steering for uneven ground","Mount a SCARA arm with a combined cleaning and greasing end effector","Add a detachable thermal scanning assembly"],
   tools=["SolidWorks","AutoCAD","SCARA kinematics","Mechanical design","Actuator sizing"],
-  outcomes=["Reduced critical maintenance time by over 60%.","Robot dispatched within seven months of the assignment.","Letter of appreciation from Tata Power."]),
+  outcomes=["Reduced critical maintenance time by over 60%.","Robot dispatched within seven months of the assignment.","Letter of appreciation from Tata Power."],
+  video="zAK9guQwYPk"),
  dict(slug="wig-aircraft", title="Wing-in-ground effect aircraft",
   short="Wing-in-ground effect aircraft", where="Bachelor's project, University of Mumbai", when="June 2022 to March 2023",
   summary="A small ground effect craft with a NACA 4412 wing, gyroscopic stabilisation and radio control.",
@@ -141,6 +142,11 @@ def photo_grid(p, up):
     if "photos" not in p: return ""
     out = "".join(f'<figure class="model"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy"></a><figcaption>{e(cap)}</figcaption></figure>' for f, w, h, alt, cap in p["photos"])
     return f'<div class="models"><h2>Prototype</h2><p class="note">Select a photo to enlarge it.</p><div class="plots photos{' wide' if p.get('photos_wide') else ''}">{out}</div></div>'
+
+def video(p):
+    if "video" not in p: return ""
+    v = p["video"]
+    return f'<div class="models"><h2>Project video</h2><div class="video" data-youtube="{v}" data-title="{e(p["short"])} video"><button type="button" class="btn main">Play video</button><p>The video loads from YouTube when you press play.</p></div><p class="note"><a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">Watch on YouTube</a></p></div>'
 
 def figures(p, up):
     if "figures" not in p: return ""
@@ -315,6 +321,7 @@ def detail(i, p):
 <div class="split"><h2>Tools</h2><ul class="chips">{"".join(f"<li>{e(t)}</li>" for t in p["tools"])}</ul></div>
 <div class="split"><h2>Outcomes</h2><div><ul>{"".join(f"<li>{e(o)}</li>" for o in p["outcomes"])}</ul>{link}</div></div>
 {photo_grid(p, "../")}
+{video(p)}
 {figures(p, "../")}
 <div class="gallery">{more}</div>
 <nav class="pager" aria-label="Other projects"><a href="{prev["slug"]}.html">Previous: {e(prev["short"])}</a><a href="{nxt["slug"]}.html">Next: {e(nxt["short"])}</a></nav>

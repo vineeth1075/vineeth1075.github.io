@@ -49,3 +49,16 @@ if (plots.length && window.HTMLDialogElement) {
   }));
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
 }
+
+// Load YouTube only after the visitor asks for it
+document.querySelectorAll('.video[data-youtube]').forEach(function (box) {
+  box.querySelector('button').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.youtube + '?autoplay=1';
+    f.title = box.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.replaceChildren(f);
+  });
+});
