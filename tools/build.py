@@ -22,7 +22,13 @@ PROJECTS = [
   method=["Take the punch pattern as digital data","Raspberry Pi master distributes commands over CAN","STM32 nodes switch MOSFET driver stages","Solenoid arrays actuate the mechanism"],
   tools=["Raspberry Pi","STM32","CAN Bus","MOSFET drivers","Solenoid actuators"],
   outcomes=["Working on the project, the two copying machine groups each built a prototype.","Presented at TU Chemnitz on 8 April 2026, supervised by university staff and industry partners ATG Automations-Technik Gröditz and STW Sächsische Textilwerke."],
-  link=("TU Chemnitz news report","https://www.tu-chemnitz.de/mb/UT/news.php")),
+  link=("TU Chemnitz news report","https://www.tu-chemnitz.de/mb/UT/news.php"),
+  main=("jq-bench.jpg",1344,756,"Jacquard prototype with rows of spring-loaded levers on a workbench beside a screen running a control program","The prototype on the bench, with its control electronics on top and the control program on screen."),
+  alt="Jacquard prototype",
+  photos=[("jq-pneumatics.jpg",756,900,"Valves on top of the prototype connected by blue tubing to cylinders on its side","Pneumatic side: valves on top, connected by blue tubing to the cylinders."),
+          ("jq-springs.jpg",1344,756,"Close-up of three rows of levers and coil springs","Close-up of the rows of levers and return springs.")],
+  photos_wide=True,
+  clip=("jacquard-prototype.mp4","jq-poster.jpg",848,478,"The prototype running (about 1.5 minutes, no sound).")),
  dict(slug="tata-power-robot", title="Semi-automated switchyard surveillance and maintenance robot",
   short="Tata Power switchyard robot", where="Team Abhiyantra with Tata Power", when="August 2022 to February 2023",
   summary="A wheeled robot for cleaning, greasing and monitoring equipment in a 110 kV switchyard.",
@@ -32,7 +38,9 @@ PROJECTS = [
   method=["Capture Tata Power's three maintenance tasks","Design a wheeled chassis with steering for uneven ground","Mount a SCARA arm with a combined cleaning and greasing end effector","Add a detachable thermal scanning assembly"],
   tools=["SolidWorks","AutoCAD","SCARA kinematics","Mechanical design","Actuator sizing"],
   outcomes=["Reduced critical maintenance time by over 60%.","Robot dispatched within seven months of the assignment.","Letter of appreciation from Tata Power."],
-  video="zAK9guQwYPk"),
+  video="zAK9guQwYPk",
+  main=("tata-robot-finished.jpg",1200,1600,"The finished switchyard robot with its yellow control panel, beside a person holding the arm end effector","The finished robot, with panels for thermal scanning, arm system and locomotion, and the arm's end effector held up beside it."),
+  alt="Switchyard robot"),
  dict(slug="wig-aircraft", title="Wing-in-ground effect aircraft",
   short="Wing-in-ground effect aircraft", where="Bachelor's project, University of Mumbai", when="June 2022 to March 2023",
   summary="A small ground effect craft with a NACA 4412 wing, gyroscopic stabilisation and radio control.",
@@ -136,7 +144,7 @@ def icon(slug):
 
 def main_figure(p, up):
     f, w, h, alt, cap = p["main"]
-    return f'<figure class="model main-figure"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>'
+    return f'<figure class="model main-figure{' tall' if p['main'][2] > p['main'][1] else ''}"><a href="{up}assets/img/projects/{f}" target="_blank"><img src="{up}assets/img/projects/{f}" width="{w}" height="{h}" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>'
 
 def photo_grid(p, up):
     if "photos" not in p: return ""
@@ -147,6 +155,11 @@ def video(p):
     if "video" not in p: return ""
     v = p["video"]
     return f'<div class="models"><h2>Project video</h2><div class="video" data-youtube="{v}" data-title="{e(p["short"])} video"><button type="button" class="btn main">Play video</button><p>The video loads from YouTube when you press play.</p></div><p class="note"><a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">Watch on YouTube</a></p></div>'
+
+def clip(p, up):
+    if "clip" not in p: return ""
+    f, poster, w, h, cap = p["clip"]
+    return f'<div class="models"><h2>Prototype in operation</h2><figure class="clip"><video controls preload="metadata" playsinline width="{w}" height="{h}" poster="{up}assets/img/projects/{poster}"><source src="{up}assets/video/{f}" type="video/mp4"><a href="{up}assets/video/{f}">Download the video</a></video><figcaption>{cap}</figcaption></figure></div>'
 
 def figures(p, up):
     if "figures" not in p: return ""
@@ -322,6 +335,7 @@ def detail(i, p):
 <div class="split"><h2>Outcomes</h2><div><ul>{"".join(f"<li>{e(o)}</li>" for o in p["outcomes"])}</ul>{link}</div></div>
 {photo_grid(p, "../")}
 {video(p)}
+{clip(p, "../")}
 {figures(p, "../")}
 <div class="gallery">{more}</div>
 <nav class="pager" aria-label="Other projects"><a href="{prev["slug"]}.html">Previous: {e(prev["short"])}</a><a href="{nxt["slug"]}.html">Next: {e(nxt["short"])}</a></nav>
