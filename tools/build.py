@@ -289,9 +289,6 @@ def home():
     featured = "".join(card(p, True) for p in PROJECTS if p["slug"] in FEATURED)
     others = "".join(card(p, False) for p in PROJECTS if p["slug"] not in FEATURED)
     def chip(n, s):
-        if isinstance(s, list):
-            links = "".join(f'<a class="inline" href="{a}">{e(t)}</a>' for t, a in s)
-            return f'<li class="used"><span>{e(n)}, used in:</span>{links}</li>'
         if s and s.startswith("exp-"):
             return f'<li><a href="#{s}" title="See it in my experience">{e(n)}</a></li>'
         return f'<li><a href="projects/{s}.html" title="See it used in a project">{e(n)}</a></li>' if s else f"<li>{e(n)}</li>"
@@ -322,10 +319,10 @@ def home():
 <section id="skills"><div class="wrap split"><h2>Skills</h2><div>
 <p class="note">Select an underlined link to see where I used a skill.</p>
 {skills("Fuel cell modelling and data analysis",[("PEM fuel cell degradation","fuel-cell-prognostics"),("MATLAB","fuel-cell-prognostics"),("Simulink","fuel-cell-prognostics"),("Kalman and Particle Filters","fuel-cell-prognostics"),("Signal processing","fuel-cell-prognostics")])}
-{skills("Mechanical design and CAD",[("SolidWorks","wireless-charging"),("AutoCAD","tata-power-robot"),("Prototyping","wig-aircraft"),("Manufacturing drawings",[("Shakti Textiles","#exp-shakti"),("KaviRise","#exp-kavirise"),("Astro Motors","#exp-astro"),("Abhiyantra","#exp-abhiyantra"),("Team RAW","#exp-raw")])])}
+{skills("Mechanical design and CAD",[("SolidWorks","wireless-charging"),("AutoCAD","tata-power-robot"),("Prototyping","wig-aircraft"),("Manufacturing drawings","exp-shakti")])}
 {skills("Engineering simulation",[("Ansys Workbench","ev-battery-cooling"),("Ansys Thermal","ev-battery-cooling"),("Ansys Maxwell","wireless-charging"),("Ansys Fluent","wig-aircraft")])}
 {skills("Materials and manufacturing",[("Metallography","exp-wot"),("Laser scanning microscopy","exp-wot"),("ISO 25178 surface topography","exp-wot"),("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow")])}
-{skills("Also: programming, electronics and AI",[("Convolutional neural networks",[("Student research assistant","#exp-wot"),("Fuel cell project","projects/fuel-cell-prognostics.html")]),("STM32","jacquard"),("Raspberry Pi","jacquard"),("CAN Bus","jacquard")])}
+{skills("Also: programming, electronics and AI",[("Convolutional neural networks","exp-wot"),("STM32","jacquard"),("Raspberry Pi","jacquard"),("CAN Bus","jacquard")])}
 <figure class="renders"><img src="assets/img/cad-renders.jpg" width="797" height="197" alt="CAD renders of mechanical assemblies" loading="lazy"><figcaption>CAD renders of my mechanical assemblies</figcaption></figure>
 <p class="facts"><strong>Certifications:</strong> Certified SolidWorks Professional (CSWP), CSWP Advanced Weldments</p>
 <p class="facts"><strong>Languages:</strong> English (fluent), German (B1+), Hindi (native), Marathi (fluent)</p>
