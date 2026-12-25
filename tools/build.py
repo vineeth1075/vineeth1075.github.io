@@ -53,16 +53,16 @@ PROJECTS = [
   photos=[("wig-prototype.jpg",960,1280,"Finished prototype of the aircraft on a paved courtyard","The built prototype."),
           ("wig-prototype-weighing.jpg",1200,1600,"Prototype on a weighing scale with the battery and wiring visible","Weighing the prototype: 2.124 kg on the scale.")],
   outcomes=["Built a physical prototype from the CAD design, weighing about 2.1 kg.","CFD study of the airfoil's behaviour at 4° and 6° in ground effect.","Technical report on the NACA 4412 analysis, March 2023."]),
- dict(slug="fuel-cell-prognostics", title="Fuel cell degradation modelling and prognostics",
+ dict(slug="fuel-cell-prognostics", title="PEM fuel cell degradation modelling and prognostics",
   short="Fuel cell prognostics", where="Academic project", when="",
   summary="MATLAB models that filter voltage signals and forecast how a fuel cell system degrades.",
   overview="Predictive degradation models for fuel cell systems, built in MATLAB.",
-  main=("fuel-cell-principle.jpg",822,563,"Diagram of a proton exchange membrane fuel cell: hydrogen enters at the anode, oxygen at the cathode, electrons flow through a load and water leaves","Operating principle of a proton exchange membrane (PEM) fuel cell. At the anode, hydrogen splits into protons and electrons. Protons cross the electrolyte membrane, while electrons travel through the external circuit and power the load. At the cathode they meet oxygen and form water."),
+  main=("pem-fuel-cell.svg",1000,650,"Diagram of a proton exchange membrane fuel cell: hydrogen enters at the anode, oxygen at the cathode, electrons flow through a load and water leaves","Operating principle of a proton exchange membrane (PEM) fuel cell. At the anode, hydrogen splits into protons and electrons. Protons cross the electrolyte membrane, while electrons travel through the external circuit and power the load. At the cathode they meet oxygen and form water."),
   problem="A fuel cell loses performance over time. Planning for reliability needs a forecast of its voltage from noisy measurements.",
-  contribution="Developed the degradation models and processed the signals.",
-  method=["Process the measured voltage signal","Describe degradation with a model","Estimate its state with Extended Kalman and Particle Filters","Forecast voltage behaviour and long-term reliability"],
+  contribution="Developed and validated a seven-state semi-empirical PEM fuel cell degradation model with an Extended Kalman Filter and a 500-particle Particle Filter.",
+  method=["Process the measured voltage from the IEEE PHM 2014 dataset","Describe degradation with a seven-state semi-empirical model","Estimate its state with Extended Kalman and Particle Filters","Forecast from successive origins and validate over 155 h windows"],
   tools=["MATLAB","Simulink","Extended Kalman Filter","Particle Filter","Signal processing"],
-  outcomes=["Extended Kalman and Particle Filter forecasts of voltage and remaining useful life from successive prediction origins.","Before the measured end of life, the Particle Filter gave steadier remaining life estimates than the EKF, though mostly on the low side.","Combining both filters in an ensemble removed the EKF's large spikes in remaining life."],
+  outcomes=["End-of-life error at the reference origin, against 576 h measured: 2.8% Particle Filter, 11.4% ensemble, 16.3% EKF.","Analysed errors caused by voltage recovery, and EKF divergence beyond about 880 h.","A nine-state extension using current did not improve the results."],
   figures_title="Results", figures_note="The dashed line in the forecast plots is the 3.25 V end of life threshold and the red line is when it was measured. Select a plot to enlarge it.",
   groups=[("Extended Kalman Filter","Early estimates of end of life scatter widely, and a few forecasts turn upwards.",2),
           ("Particle Filter","All forecasts head downwards. Remaining life estimates are steadier than with the EKF, mostly on the low side.",2),
@@ -121,8 +121,43 @@ PROJECTS = [
 ]
 PROJECTS[0]["outcomes"][0] = "Each of the two copying machine groups built a prototype."
 
-# Display order on the home page and in previous/next links
-ORDER = ["fuel-cell-prognostics","lca-material-flow","tata-power-robot","wig-aircraft","wireless-charging","jacquard","ev-battery-cooling"]
+# What a recruiter sees first. card = (image in assets/img/projects, "cover" or "contain")
+CARD = {
+ "tata-power-robot": dict(card=("card-tata.jpg","cover"),
+  line="Semi-automated robot for hazardous maintenance in a 110 kV switchyard.",
+  role="Led the mechanical design of the wheeled platform and balanced its actuator loads.",
+  tools=["SolidWorks","AutoCAD","SCARA arm"],
+  result="Cut critical maintenance time by over 60%"),
+ "ev-battery-cooling": dict(card=("ev-mount-deformation.png","contain"),
+  line="Battery mounts and cooling for electric vehicles, verified by simulation.",
+  role="Designed the parts, ran structural and thermal analyses and wrote the reports.",
+  tools=["SolidWorks","Ansys Workbench","Ansys Thermal"],
+  result="0.55 mm maximum deformation, 80 kg mount case"),
+ "wireless-charging": dict(card=("charging-rig.jpg","cover"),
+  line="Demonstrator showing wireless charging at varying height and offset.",
+  role="Designed and built the rig with its 0 to 60 cm lift; analysed it in Ansys.",
+  tools=["SolidWorks","Ansys Maxwell","Ansys Workbench"],
+  result="Used in more than five client presentations"),
+ "fuel-cell-prognostics": dict(card=("card-fuel.jpg","cover"),
+  line="Forecasting the end of life of a PEM fuel cell from voltage data.",
+  role="Developed and validated a degradation model with Kalman and Particle Filters.",
+  tools=["MATLAB","EKF","Particle Filter"],
+  result="2.8% end-of-life error (Particle Filter, reference origin)"),
+ "jacquard": dict(card=("jq-bench.jpg","cover"),
+  line="Digital control for a mechanical punch card copying machine (team project).",
+  tools=["CAN Bus","STM32","Raspberry Pi"],
+  result="Working prototype, presented April 2026"),
+ "wig-aircraft": dict(card=("wig-cad.jpg","cover"),
+  line="Design, CFD and build of a wing-in-ground effect aircraft.",
+  tools=["SolidWorks","Ansys Fluent"],
+  result="Built a prototype of about 2.1 kg"),
+ "lca-material-flow": dict(card=("lca-cnc-milling.jpg","contain"),
+  line="Environmental comparison of three ways to make 25,000 aluminium parts.",
+  tools=["OpenLCA","Umberto"],
+  result="Process chain models and impact assessment"),
+}
+FEATURED = ["fuel-cell-prognostics","tata-power-robot","ev-battery-cooling","wireless-charging"]
+ORDER = FEATURED + ["jacquard","wig-aircraft","lca-material-flow"]
 PROJECTS.sort(key=lambda p: ORDER.index(p["slug"]))
 
 def photos(slug):
@@ -193,7 +228,8 @@ def visual(p, up=""):
 
 def page(title, desc, body, up="", path="", extra=""):
     nav = "".join(f'<li><a href="{up}index.html#{i}">{n}</a></li>' for i, n in
-        [("home","Home"),("about","About"),("experience","Experience"),("projects","Projects"),("skills","Skills"),("publications","Publications"),("interests","Interests"),("contact","Contact")])
+        [("projects","Projects"),("experience","Experience"),("skills","Skills"),("about","About"),("contact","Contact")])
+    nav += f'<li><a class="cv" href="{up}{CV}" download>Download CV</a></li>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -234,82 +270,76 @@ document.documentElement.dataset.theme=t}})()</script>
 </html>
 '''
 
-def role(title, org, when, points):
+def role(title, org, when, points, link=None):
     li = "".join(f"<li>{e(x)}</li>" for x in points)
-    return f'<article class="role"><p class="when">{e(when)}</p><div><h4>{e(title)}</h4><p class="org">{e(org)}</p><ul>{li}</ul></div></article>'
+    more = f'<a class="seework" href="projects/{link[0]}.html">{e(link[1])}</a>' if link else ""
+    return f'<article class="role"><p class="when">{e(when)}</p><div><h3>{e(title)}</h3><p class="org">{e(org)}</p><ul>{li}</ul>{more}</div></article>'
+
+def card(p, featured):
+    c = CARD[p["slug"]]
+    img, fit = c["card"]
+    tools = "".join(f"<li>{e(t)}</li>" for t in c["tools"])
+    mine = f'<p class="mine"><strong>My role:</strong> {e(c["role"])}</p>' if featured else ""
+    return f'''<li class="card"><div class="shot {fit}"><img src="assets/img/projects/{img}" alt="{e(p["short"])}"{"" if featured else ' loading="lazy"'}></div>
+<div class="card-body"><h3><a href="projects/{p["slug"]}.html">{e(p["short"])}</a></h3><p>{e(c["line"])}</p>{mine}
+<p class="result">{e(c["result"])}</p><ul class="tags" aria-label="Tools">{tools}</ul></div></li>'''
 
 def home():
-    cards = "".join(f'''<li class="card">{visual(p)}<div class="card-body"><h3><a href="projects/{p["slug"]}.html">{e(p["short"])}</a></h3>
-<p>{e(p["summary"])}</p><p class="meta">{e(p["where"])}</p></div></li>''' for p in PROJECTS)
+    featured = "".join(card(p, True) for p in PROJECTS if p["slug"] in FEATURED)
+    others = "".join(card(p, False) for p in PROJECTS if p["slug"] not in FEATURED)
     def chip(n, s):
-        if isinstance(s, list):
-            links = ", ".join(f'<a class="inline" href="projects/{slug}.html">{e(label)}</a>' for slug, label in s)
-            return f"<li>{e(n)}: {links}</li>"
         return f'<li><a href="projects/{s}.html" title="See it used in a project">{e(n)}</a></li>' if s else f"<li>{e(n)}</li>"
     def skills(name, items):
         return f'<div class="skill"><h3>{name}</h3><ul class="chips">' + "".join(chip(n, s) for n, s in items) + "</ul></div>"
     body = f'''
 <section id="home" class="hero"><div class="wrap">
+<img class="portrait" src="assets/img/portrait.jpg?v=2" width="600" height="600" alt="Portrait of Vineeth Puthran">
 <div class="intro">
-<h1>Vineeth Gangadhar Puthran</h1>
-<p class="role-line">Mechanical engineer in advanced manufacturing, fuel cell technology, CAD/CAM and research and development.</p>
-<p class="lead">I like practical engineering problems, and I work on them with mechanical design, simulation, automation and research. Based in Chemnitz, Germany.</p>
-<p class="actions"><a class="btn main" href="#projects">View my projects</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="#contact">Contact me</a><a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
-</div>
-<img class="portrait" src="assets/img/portrait.jpg?v=2" width="200" height="200" alt="Portrait of Vineeth Puthran">
-</div>
-<figure class="renders"><img src="assets/img/cad-renders.jpg" width="797" height="197" alt="CAD renders of mechanical assemblies designed by Vineeth"><figcaption>CAD renders of my mechanical assemblies</figcaption></figure>
-</section>
-
-<section id="about"><div class="wrap split"><h2>About me</h2><div class="prose">
-<p>I am a mechanical and automation engineer, now studying for an M.Sc. in Advanced Manufacturing at TU Chemnitz. My foundation is a bachelor's degree in Mechanical Engineering from the University of Mumbai.</p>
-<p>In India I designed machinery assemblies, a wireless charging demonstrator and electric vehicle components, and led the mechanical design of a switchyard maintenance robot. In Germany I have added digital control, fuel cell degradation modelling and life cycle assessment.</p>
-<p>What connects these is an interest in sustainable manufacturing and digital production: making machines and processes that are measurable, automated and less wasteful.</p>
+<h1><span class="name">Vineeth Puthran</span> PEM fuel cells and mechanical design</h1>
+<p class="lead">I model fuel cell degradation in MATLAB, and design and analyse mechanical parts in CAD and Ansys. M.Sc. Advanced Manufacturing at TU Chemnitz. Open to internships, and to full-time roles after graduating in May 2027.</p>
+<ul class="keyskills" aria-label="Key skills"><li>PEM fuel cell modelling</li><li>MATLAB</li><li>Kalman and Particle Filters</li><li>Ansys structural, thermal, CFD</li><li>SolidWorks (CSWP)</li></ul>
+<p class="actions"><a class="btn main" href="#projects">View selected projects</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="#contact">Contact me</a></p>
 </div></div></section>
+
+<section id="projects"><div class="wrap"><h2>Selected projects</h2><ul class="grid featured">{featured}</ul>
+<h2 class="more">More projects</h2><ul class="grid others">{others}</ul></div></section>
 
 <section id="experience" class="alt"><div class="wrap split"><h2>Experience</h2><div>
-<h3>University research</h3>
-{role("Student Research Assistant","Chair of Materials and Surface Engineering (WOT), Institute of Materials Science and Engineering, TU Chemnitz","Oct 2026 to present",["Heat treatment and metallographic sample preparation: sectioning, grinding, polishing and chemical etching.","Microstructural analysis using MATLAB and ImageJ."])}
-<h3>Professional experience</h3>
+{role("Student Research Assistant","Materials and Surface Engineering (WOT), TU Chemnitz","Oct 2026 to present",["Built MATLAB and convolutional neural network routines to measure grain size, phase fraction and carbide distribution in steel micrographs.","Prepare metallographic specimens and support laser scanning microscopy of surface topography (ISO 25178)."])}
 {role("Mechanical Design Engineer","Shakti Textiles Pvt. Ltd., Mumbai","Mar to Jul 2024",["Designed large leather-processing machinery and its manufacturing drawings in AutoCAD and SolidWorks.","Standardised drafting processes, cutting lead time by 12%."])}
-{role("Mechanical Design Intern","KaviRise Technologies Pvt. Ltd., Mumbai","Sep 2023 to Feb 2024",["Built a wireless charging demo with a 0 to 60 cm adjustable lift.","Used Ansys to check pad alignment and the strength of the lift."])}
-{role("Mechanical Design Intern","Astro Motors Pvt. Ltd., Mumbai","Jun to Aug 2023",["Designed EV battery mounts and cooling systems.","Ran structural and thermal analyses and wrote the technical reports."])}
-<h3>Student engineering teams</h3>
-{role("Design Engineer and Co-founder","Abhiyantra","Aug 2022 to Jul 2023",["Led the mechanical design of a semi-automated wheeled robot for Tata Power."])}
-{role("Mechanical Design Engineer","Team RAW, Robocon","Oct 2020 to Sep 2022",["Concept design, calculations, simulation and prototyping of competition mechanisms."])}
-</div></div></section>
-
-<section id="projects"><div class="wrap"><h2>Projects</h2><ul class="grid">{cards}</ul></div></section>
-
-<section id="education" class="alt"><div class="wrap split"><h2>Education</h2><div>
-{role("M.Sc. Advanced Manufacturing","Technische Universität Chemnitz, Germany","Oct 2024 to present",["Focus on Industry 4.0, digital manufacturing, sustainable production and life cycle engineering.","Current grade: 2.29 (German scale)."])}
-{role("B.E. Mechanical Engineering","University of Mumbai, India","Aug 2019 to May 2023",["Bachelor's project: wing-in-ground effect aircraft.","Grade: 8.9 CGPA (1.5 on the German scale)."])}
+{role("Mechanical Design Intern","KaviRise Technologies Pvt. Ltd., Mumbai","Sep 2023 to Feb 2024",["Ran stress and thermal analyses of electromechanical assemblies in Ansys Workbench.","Checked wireless charging pad alignment in Ansys Maxwell and the lifting assembly's strength."],("wireless-charging","See the charging demo unit"))}
+{role("Mechanical Design Intern","Astro Motors Pvt. Ltd., Mumbai","Jun to Aug 2023",["Designed EV battery mounts and cooling systems in SolidWorks.","Ran structural and thermal analyses and reported on manufacturing viability."],("ev-battery-cooling","See the battery mount analysis"))}
+{role("Design Engineer and Co-founder","Abhiyantra, student team","Aug 2022 to Jul 2023",["Led the mechanical design of a switchyard maintenance robot for Tata Power."],("tata-power-robot","See the robot"))}
+{role("Mechanical Design Engineer","Team RAW, Robocon student team","Oct 2020 to Sep 2022",["Concept design, calculations, simulation and prototyping of competition mechanisms."])}
 </div></div></section>
 
 <section id="skills"><div class="wrap split"><h2>Skills</h2><div>
-<p class="note">Underlined skills link to a project where I used them.</p>
-{skills("CAD and simulation",[("SolidWorks","wireless-charging"),("Ansys Workbench","ev-battery-cooling"),("Ansys Maxwell","wireless-charging"),("Ansys Thermal","ev-battery-cooling"),("AutoCAD",[("ev-battery-cooling","EV battery"),("tata-power-robot","switchyard robot")])])}
-{skills("Programming and modelling",[("MATLAB","fuel-cell-prognostics"),("Simulink","fuel-cell-prognostics"),("Extended Kalman Filters","fuel-cell-prognostics"),("Particle Filters","fuel-cell-prognostics"),("Signal processing","fuel-cell-prognostics")])}
-{skills("Automation and embedded",[("STM32","jacquard"),("Raspberry Pi","jacquard"),("CAN Bus","jacquard"),("MOSFET actuator control","jacquard")])}
-{skills("Sustainability and manufacturing",[("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow"),("Circular product design","lca-material-flow")])}
-<h3>Certifications</h3>
-<ul class="plain"><li><strong>Certified SolidWorks Professional (CSWP)</strong>, Dec 2021</li><li>CSWP Advanced Weldments, Sep 2022</li><li>Certified SolidWorks Associate (CSWA), Dec 2021</li><li>ANSYS course certificate, Jan 2022</li><li>Tata Power certificate of appreciation, 2023</li><li>Robocon certificate of participation, Jul 2022</li></ul>
-<h3>Languages</h3><p>English (fluent), German (B1+), Hindi (native), Marathi (fluent)</p>
+<p class="note">Underlined skills link to a project.</p>
+{skills("Fuel cell modelling and data analysis",[("PEM fuel cell degradation","fuel-cell-prognostics"),("MATLAB","fuel-cell-prognostics"),("Simulink","fuel-cell-prognostics"),("Kalman and Particle Filters","fuel-cell-prognostics"),("Signal processing","fuel-cell-prognostics")])}
+{skills("Mechanical design and CAD",[("SolidWorks","wireless-charging"),("AutoCAD","tata-power-robot"),("Manufacturing drawings",None),("Prototyping","wig-aircraft")])}
+{skills("Engineering simulation",[("Ansys Workbench","ev-battery-cooling"),("Ansys Thermal","ev-battery-cooling"),("Ansys Maxwell","wireless-charging"),("Ansys Fluent","wig-aircraft")])}
+{skills("Materials and manufacturing",[("Metallography",None),("Laser scanning microscopy",None),("ISO 25178 surface topography",None),("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow")])}
+{skills("Also: programming, electronics and AI",[("Convolutional neural networks",None),("STM32","jacquard"),("Raspberry Pi","jacquard"),("CAN Bus","jacquard")])}
+<figure class="renders"><img src="assets/img/cad-renders.jpg" width="797" height="197" alt="CAD renders of mechanical assemblies" loading="lazy"><figcaption>CAD renders of my mechanical assemblies</figcaption></figure>
+<p class="facts"><strong>Certifications:</strong> Certified SolidWorks Professional (CSWP), CSWP Advanced Weldments</p>
+<p class="facts"><strong>Languages:</strong> English (fluent), German (B1+), Hindi (native), Marathi (fluent)</p>
 </div></div></section>
 
-<section id="publications" class="alt"><div class="wrap split"><h2>Publications and research</h2><div>
-<article class="pub"><h3>Smart Technologies for Monitoring Progress and Enhancing Athlete Training: A Comprehensive Review</h3><p class="org">Chemnitz University Press, March 2025</p><p>A review of how AI, the Internet of Things and wearables are used to optimise training and prevent injuries.</p></article>
-<article class="pub"><h3>Report on Patent Search: Shape Memory Polymer</h3><p class="org">Academic report, January 2025</p><p>A patent landscape analysis of shape memory polymers and their uses in smart materials and medical devices.</p></article>
+<section id="education" class="alt"><div class="wrap split"><h2>Education and publications</h2><div>
+{role("M.Sc. Advanced Manufacturing","Technische Universität Chemnitz, Germany","Oct 2024 to May 2027 (expected)",["Digital manufacturing, sustainable production and life cycle engineering. Current grade 2.29 (German scale)."])}
+{role("B.E. Mechanical Engineering","University of Mumbai, India","Aug 2019 to May 2023",["Grade 8.9 CGPA (1.5 on the German scale)."])}
+{role("Smart Technologies for Monitoring Progress and Enhancing Athlete Training: A Comprehensive Review","Chemnitz University Press","Mar 2025",[])}
+{role("Report on Patent Search: Shape Memory Polymer","Academic report","Jan 2025",[])}
 </div></div></section>
 
-<section id="interests"><div class="wrap"><h2>Outside engineering</h2><div class="interests">
-<div><svg viewBox="0 0 320 120" aria-hidden="true">{"".join(f'<path d="M0 {25+i*14}Q80 {25+i*14-(14-i*2)} 160 {25+i*14}T320 {25+i*14}"/>' for i in range(6))}</svg><h3>Music</h3><p>I play the guitar and explore Indian classical music theory.</p></div>
-<div><svg viewBox="0 0 320 120" aria-hidden="true"><path d="M0 100l60-45 35 22 55-60 50 55 40-28 80 56"/><path class="d" d="M0 110c70-30 120 12 180-14s100-4 140-12"/></svg><h3>Outdoors</h3><p>Distance walking, cycling and time spent outside.</p></div>
+<section id="about"><div class="wrap split"><h2>About me</h2><div class="prose">
+<p>My background is mechanical engineering from Mumbai, followed by industrial design work on machinery, electric vehicle parts and electromechanical demonstrators.</p>
+<p>In Chemnitz my main focus is PEM fuel cells: modelling how they degrade and forecasting their end of life. I also work on materials characterisation and sustainable manufacturing. Away from work I play guitar, walk long distances and cycle.</p>
 </div></div></section>
 
 <section id="contact" class="dark"><div class="wrap split"><h2>Contact</h2><div class="contact">
-<div><p>For engineering, research and collaboration enquiries, get in touch.</p>
-<ul class="plain"><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+4915560712304">+49 155 60712304</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/vineeth-puthran</a></li><li>Chemnitz, Germany</li></ul></div>
+<div><p>Hiring for fuel cell, simulation or mechanical design work? Get in touch.</p>
+<ul class="plain"><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+4915560712304">+49 155 60712304</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/vineeth-puthran</a></li><li><a href="{CV}" download>Download CV (PDF)</a></li><li>Chemnitz, Germany</li></ul></div>
 <form id="mailform" data-to="{EMAIL}">
 <label>Your name<input name="name" autocomplete="name" required></label>
 <label>Subject<input name="subject" required></label>
@@ -318,8 +348,8 @@ def home():
 <p class="note">Opens your email app with the message filled in.</p>
 </form></div></div></section>'''
     ld = json.dumps({"@context":"https://schema.org","@type":"Person","name":"Vineeth Gangadhar Puthran","jobTitle":"Mechanical Engineer","url":SITE,"sameAs":[LINKEDIN],"alumniOf":["Technische Universität Chemnitz","University of Mumbai"]}, ensure_ascii=False)
-    return page("Vineeth Gangadhar Puthran | Mechanical Engineer, Advanced Manufacturing",
-        "Portfolio of Vineeth Gangadhar Puthran, mechanical engineer in Chemnitz: advanced manufacturing, fuel cell modelling, CAD and simulation, automation.",
+    return page("Vineeth Puthran | PEM Fuel Cells and Mechanical Design",
+        "Mechanical engineer in Chemnitz focused on PEM fuel cell modelling, with CAD, Ansys and prototyping experience. Projects, CV and contact.",
         body, extra=f'<script type="application/ld+json">{ld}</script>\n')
 
 def detail(i, p):
@@ -327,20 +357,22 @@ def detail(i, p):
     more = "".join(f'<img src="../assets/img/projects/{n}" alt="{e(p["short"])}" loading="lazy">' for n in photos(p["slug"])[1:])
     link = f'<p><a href="{p["link"][1]}" target="_blank" rel="noopener">{p["link"][0]}</a></p>' if "link" in p else ""
     meta = ", ".join(x for x in (p["where"], p["when"]) if x)
+    c = CARD[p["slug"]]
     body = f'''<article class="project"><div class="wrap">
 <p><a href="../index.html#projects">Back to all projects</a></p>
-<h1>{e(p["title"])}</h1><p class="meta">{e(meta)}</p>
+<h1>{e(p["title"])}</h1><p class="summary">{e(c["line"])}</p><p class="meta">{e(meta)}</p>
+<div class="keyfacts">
+<div><h2>My contribution</h2><p>{e(p["contribution"])}</p></div>
+<div><h2>Tools and methods</h2><ul class="chips">{"".join(f"<li>{e(t)}</li>" for t in p["tools"])}</ul></div>
+<div><h2>Outcome</h2><ul>{"".join(f"<li>{e(o)}</li>" for o in p["outcomes"])}</ul>{link}</div>
+</div>
 {main_figure(p, "../") if "main" in p else "" if "figures" in p else visual(p, "../")}
-<div class="split"><h2>Overview</h2><p>{e(p["overview"])}</p></div>
-<div class="split"><h2>Problem</h2><p>{e(p["problem"])}</p></div>
-<div class="split"><h2>My contribution</h2><p>{e(p["contribution"])}</p></div>
-<div class="split"><h2>Method</h2>{flow(p)}</div>
-<div class="split"><h2>Tools</h2><ul class="chips">{"".join(f"<li>{e(t)}</li>" for t in p["tools"])}</ul></div>
-<div class="split"><h2>Outcomes</h2><div><ul>{"".join(f"<li>{e(o)}</li>" for o in p["outcomes"])}</ul>{link}</div></div>
 {photo_grid(p, "../")}
 {video(p)}
 {clip(p, "../")}
 {figures(p, "../")}
+<div class="split"><h2>The problem</h2><p>{e(p["problem"])}</p></div>
+<div class="split"><h2>Method</h2>{flow(p)}</div>
 <div class="gallery">{more}</div>
 <nav class="pager" aria-label="Other projects"><a href="{prev["slug"]}.html">Previous: {e(prev["short"])}</a><a href="{nxt["slug"]}.html">Next: {e(nxt["short"])}</a></nav>
 </div></article>'''
