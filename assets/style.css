@@ -183,3 +183,6 @@ h2.more{margin-top:2.75rem;font-size:1.5rem}
  .featured,.others,.keyfacts{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:701px){.featured .shot{aspect-ratio:3/2}.hero{padding:1.5rem 0 1.25rem}}
+
+.chips li.used{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem}
+.role:target{background:var(--surface);box-shadow:0 0 0 .75rem var(--surface)}

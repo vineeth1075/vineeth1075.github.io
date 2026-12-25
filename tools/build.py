@@ -270,10 +270,11 @@ document.documentElement.dataset.theme=t}})()</script>
 </html>
 '''
 
-def role(title, org, when, points, link=None):
+def role(title, org, when, points, link=None, anchor=None):
     li = "".join(f"<li>{e(x)}</li>" for x in points)
     more = f'<a class="seework" href="projects/{link[0]}.html">{e(link[1])}</a>' if link else ""
-    return f'<article class="role"><p class="when">{e(when)}</p><div><h3>{e(title)}</h3><p class="org">{e(org)}</p><ul>{li}</ul>{more}</div></article>'
+    aid = f' id="{anchor}"' if anchor else ""
+    return f'<article class="role"{aid}><p class="when">{e(when)}</p><div><h3>{e(title)}</h3><p class="org">{e(org)}</p><ul>{li}</ul>{more}</div></article>'
 
 def card(p, featured):
     c = CARD[p["slug"]]
@@ -288,6 +289,11 @@ def home():
     featured = "".join(card(p, True) for p in PROJECTS if p["slug"] in FEATURED)
     others = "".join(card(p, False) for p in PROJECTS if p["slug"] not in FEATURED)
     def chip(n, s):
+        if isinstance(s, list):
+            links = "".join(f'<a class="inline" href="{a}">{e(t)}</a>' for t, a in s)
+            return f'<li class="used"><span>{e(n)}, used in:</span>{links}</li>'
+        if s and s.startswith("exp-"):
+            return f'<li><a href="#{s}" title="See it in my experience">{e(n)}</a></li>'
         return f'<li><a href="projects/{s}.html" title="See it used in a project">{e(n)}</a></li>' if s else f"<li>{e(n)}</li>"
     def skills(name, items):
         return f'<div class="skill"><h3>{name}</h3><ul class="chips">' + "".join(chip(n, s) for n, s in items) + "</ul></div>"
@@ -305,21 +311,21 @@ def home():
 <h2 class="more">More projects</h2><ul class="grid others">{others}</ul></div></section>
 
 <section id="experience" class="alt"><div class="wrap split"><h2>Experience</h2><div>
-{role("Student Research Assistant","Materials and Surface Engineering (WOT), TU Chemnitz","Oct 2026 to present",["Built MATLAB and convolutional neural network routines to measure grain size, phase fraction and carbide distribution in steel micrographs.","Prepare metallographic specimens and support laser scanning microscopy of surface topography (ISO 25178)."])}
-{role("Mechanical Design Engineer","Shakti Textiles Pvt. Ltd., Mumbai","Mar to Jul 2024",["Designed large leather-processing machinery and its manufacturing drawings in AutoCAD and SolidWorks.","Standardised drafting processes, cutting lead time by 12%."])}
-{role("Mechanical Design Intern","KaviRise Technologies Pvt. Ltd., Mumbai","Sep 2023 to Feb 2024",["Ran stress and thermal analyses of electromechanical assemblies in Ansys Workbench.","Checked wireless charging pad alignment in Ansys Maxwell and the lifting assembly's strength."],("wireless-charging","See the charging demo unit"))}
-{role("Mechanical Design Intern","Astro Motors Pvt. Ltd., Mumbai","Jun to Aug 2023",["Designed EV battery mounts and cooling systems in SolidWorks.","Ran structural and thermal analyses and reported on manufacturing viability."],("ev-battery-cooling","See the battery mount analysis"))}
-{role("Design Engineer and Co-founder","Abhiyantra, student team","Aug 2022 to Jul 2023",["Led the mechanical design of a switchyard maintenance robot for Tata Power."],("tata-power-robot","See the robot"))}
-{role("Mechanical Design Engineer","Team RAW, Robocon student team","Oct 2020 to Sep 2022",["Concept design, calculations, simulation and prototyping of competition mechanisms."])}
+{role("Student Research Assistant","Materials and Surface Engineering (WOT), TU Chemnitz","Oct 2026 to present",["Built MATLAB and convolutional neural network routines to measure grain size, phase fraction and carbide distribution in steel micrographs.","Prepare metallographic specimens and support laser scanning microscopy of surface topography (ISO 25178)."],anchor="exp-wot")}
+{role("Mechanical Design Engineer","Shakti Textiles Pvt. Ltd., Mumbai","Mar to Jul 2024",["Designed large leather-processing machinery and its manufacturing drawings in AutoCAD and SolidWorks.","Standardised drafting processes, cutting lead time by 12%."],anchor="exp-shakti")}
+{role("Mechanical Design Intern","KaviRise Technologies Pvt. Ltd., Mumbai","Sep 2023 to Feb 2024",["Ran stress and thermal analyses of electromechanical assemblies in Ansys Workbench.","Checked wireless charging pad alignment in Ansys Maxwell and the lifting assembly's strength."],("wireless-charging","See the charging demo unit"),"exp-kavirise")}
+{role("Mechanical Design Intern","Astro Motors Pvt. Ltd., Mumbai","Jun to Aug 2023",["Designed EV battery mounts and cooling systems in SolidWorks.","Ran structural and thermal analyses and reported on manufacturing viability."],("ev-battery-cooling","See the battery mount analysis"),"exp-astro")}
+{role("Design Engineer and Co-founder","Abhiyantra, student team","Aug 2022 to Jul 2023",["Led the mechanical design of a switchyard maintenance robot for Tata Power."],("tata-power-robot","See the robot"),"exp-abhiyantra")}
+{role("Mechanical Design Engineer","Team RAW, Robocon student team","Oct 2020 to Sep 2022",["Concept design, calculations, simulation and prototyping of competition mechanisms."],anchor="exp-raw")}
 </div></div></section>
 
 <section id="skills"><div class="wrap split"><h2>Skills</h2><div>
-<p class="note">Underlined skills link to a project.</p>
+<p class="note">Select an underlined link to see where I used a skill.</p>
 {skills("Fuel cell modelling and data analysis",[("PEM fuel cell degradation","fuel-cell-prognostics"),("MATLAB","fuel-cell-prognostics"),("Simulink","fuel-cell-prognostics"),("Kalman and Particle Filters","fuel-cell-prognostics"),("Signal processing","fuel-cell-prognostics")])}
-{skills("Mechanical design and CAD",[("SolidWorks","wireless-charging"),("AutoCAD","tata-power-robot"),("Manufacturing drawings",None),("Prototyping","wig-aircraft")])}
+{skills("Mechanical design and CAD",[("SolidWorks","wireless-charging"),("AutoCAD","tata-power-robot"),("Prototyping","wig-aircraft"),("Manufacturing drawings",[("Shakti Textiles","#exp-shakti"),("KaviRise","#exp-kavirise"),("Astro Motors","#exp-astro"),("Abhiyantra","#exp-abhiyantra"),("Team RAW","#exp-raw")])])}
 {skills("Engineering simulation",[("Ansys Workbench","ev-battery-cooling"),("Ansys Thermal","ev-battery-cooling"),("Ansys Maxwell","wireless-charging"),("Ansys Fluent","wig-aircraft")])}
-{skills("Materials and manufacturing",[("Metallography",None),("Laser scanning microscopy",None),("ISO 25178 surface topography",None),("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow")])}
-{skills("Also: programming, electronics and AI",[("Convolutional neural networks",None),("STM32","jacquard"),("Raspberry Pi","jacquard"),("CAN Bus","jacquard")])}
+{skills("Materials and manufacturing",[("Metallography","exp-wot"),("Laser scanning microscopy","exp-wot"),("ISO 25178 surface topography","exp-wot"),("Life Cycle Assessment","lca-material-flow"),("OpenLCA","lca-material-flow"),("Umberto","lca-material-flow")])}
+{skills("Also: programming, electronics and AI",[("Convolutional neural networks",[("Student research assistant","#exp-wot"),("Fuel cell project","projects/fuel-cell-prognostics.html")]),("STM32","jacquard"),("Raspberry Pi","jacquard"),("CAN Bus","jacquard")])}
 <figure class="renders"><img src="assets/img/cad-renders.jpg" width="797" height="197" alt="CAD renders of mechanical assemblies" loading="lazy"><figcaption>CAD renders of my mechanical assemblies</figcaption></figure>
 <p class="facts"><strong>Certifications:</strong> Certified SolidWorks Professional (CSWP), CSWP Advanced Weldments</p>
 <p class="facts"><strong>Languages:</strong> English (fluent), German (B1+), Hindi (native), Marathi (fluent)</p>
